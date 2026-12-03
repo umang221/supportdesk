@@ -27,6 +27,8 @@ export default defineConfig({
   test: {
     environment: "node",
     include: ["tests/**/*.test.js"],
+    // Starts one in-memory MongoDB for the whole run (see the file's header).
+    globalSetup: ["./tests/globalSetup.js"],
     setupFiles: ["./tests/setup.js"],
     // Integration tests share one real MongoDB (see tests/setup.js) rather
     // than mocking Mongoose — run them serially so they don't race each

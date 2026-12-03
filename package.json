@@ -10,6 +10,11 @@
     "seed": "node scripts/seed.mjs",
     "test": "vitest run"
   },
+  "config": {
+    "mongodbMemoryServer": {
+      "disablePostinstall": true
+    }
+  },
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "cloudinary": "^2.11.0",
@@ -24,6 +29,7 @@
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.3.5",
+    "mongodb-memory-server": "^11.4.0",
     "tailwindcss": "^4",
     "vitest": "5.0.0"
   }
