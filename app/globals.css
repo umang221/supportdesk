@@ -17,13 +17,15 @@
 
   /* Text */
   --color-text-primary: #0f172a;
-  --color-text-secondary: #64748b;
-  --color-text-tertiary: #94a3b8;
+  --color-text-secondary: #475569;
+  --color-text-tertiary: #5b6b82;
 
   /* Brand */
   --color-primary: #2563eb;
   --color-primary-hover: #1d4ed8;
   --color-accent-subtle: #eff6ff;
+  /* Keyboard focus indicator — same blue as --color-primary (5.17:1 on white). */
+  --color-focus: #2563eb;
   --color-secondary: #505f76;
   --color-tertiary: #4d556b;
 
@@ -122,6 +124,24 @@
   --spacing-gutter-desktop: 1.5rem;
   --spacing-margin: 1.25rem;
   --spacing-margin-desktop: 2rem;
+}
+
+/*
+ * One keyboard-focus indicator for every control. An outline (not a Tailwind
+ * ring/box-shadow) so it also survives Windows forced-colors/high-contrast
+ * mode. Components must not suppress it with outline-none.
+ */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* Text fields already have a 1px border: draw the outline over it so it
+     reads as a single crisp 2px ring instead of a ring with a gap. */
+  :is(input:not([type="checkbox"], [type="radio"], [type="file"]), textarea, select):focus-visible {
+    outline-offset: -1px;
+  }
 }
 
 body {

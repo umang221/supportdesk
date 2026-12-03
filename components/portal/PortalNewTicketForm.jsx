@@ -86,7 +86,7 @@ export function PortalNewTicketForm() {
           value={subject}
           onChange={(event) => setSubject(event.target.value)}
           placeholder="Briefly describe the issue"
-          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary placeholder:text-text-tertiary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary placeholder:text-text-tertiary focus:border-primary"
         />
       </div>
 
@@ -119,7 +119,7 @@ export function PortalNewTicketForm() {
           value={description}
           onChange={(event) => setDescription(event.target.value)}
           placeholder="Include any details that might help — what you expected, what happened instead, and when it started."
-          className="resize-none rounded-lg border border-border-subtle bg-surface-card p-space-sm text-body-sm text-text-primary placeholder:text-text-tertiary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+          className="resize-none rounded-lg border border-border-subtle bg-surface-card p-space-sm text-body-sm text-text-primary placeholder:text-text-tertiary focus:border-primary"
         />
       </div>
 

@@ -86,7 +86,7 @@ export function PortalProfile({ customer: initialCustomer }) {
               value={name}
               onChange={(event) => setName(event.target.value)}
               aria-invalid={Boolean(fieldErrors.name)}
-              className="h-9 rounded-lg border border-border-subtle bg-canvas-bg px-space-sm text-body-sm text-text-primary focus:border-primary focus:bg-surface-card focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+              className="h-9 rounded-lg border border-border-subtle bg-canvas-bg px-space-sm text-body-sm text-text-primary focus:border-primary focus:bg-surface-card"
             />
             {fieldErrors.name ? (
               <p role="alert" className="text-label-sm text-sla-critical-text">
@@ -103,7 +103,7 @@ export function PortalProfile({ customer: initialCustomer }) {
               id="portal-profile-phone"
               value={phone}
               onChange={(event) => setPhone(event.target.value)}
-              className="h-9 rounded-lg border border-border-subtle bg-canvas-bg px-space-sm text-body-sm text-text-primary focus:border-primary focus:bg-surface-card focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+              className="h-9 rounded-lg border border-border-subtle bg-canvas-bg px-space-sm text-body-sm text-text-primary focus:border-primary focus:bg-surface-card"
             />
           </div>
 
@@ -115,7 +115,7 @@ export function PortalProfile({ customer: initialCustomer }) {
               id="portal-profile-company"
               value={company}
               onChange={(event) => setCompany(event.target.value)}
-              className="h-9 rounded-lg border border-border-subtle bg-canvas-bg px-space-sm text-body-sm text-text-primary focus:border-primary focus:bg-surface-card focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+              className="h-9 rounded-lg border border-border-subtle bg-canvas-bg px-space-sm text-body-sm text-text-primary focus:border-primary focus:bg-surface-card"
             />
           </div>
 

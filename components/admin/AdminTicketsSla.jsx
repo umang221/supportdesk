@@ -83,7 +83,7 @@ export function AdminTicketsSla({ tickets, teams, customersById, teamsById, agen
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search by subject, customer, or ticket ID..."
-            className="h-9 w-full rounded-lg border border-border-subtle bg-surface-card pl-9 pr-3 text-body-sm text-text-primary placeholder:text-text-tertiary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+            className="h-9 w-full rounded-lg border border-border-subtle bg-surface-card pl-9 pr-3 text-body-sm text-text-primary placeholder:text-text-tertiary focus:border-primary"
           />
         </label>
 

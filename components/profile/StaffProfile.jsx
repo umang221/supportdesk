@@ -80,7 +80,7 @@ export function StaffProfile({ user: initialUser }) {
               value={name}
               onChange={(event) => setName(event.target.value)}
               aria-invalid={Boolean(fieldErrors.name)}
-              className="h-9 rounded-lg border border-border-subtle bg-canvas-bg px-space-sm text-body-sm text-text-primary focus:border-primary focus:bg-surface-card focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+              className="h-9 rounded-lg border border-border-subtle bg-canvas-bg px-space-sm text-body-sm text-text-primary focus:border-primary focus:bg-surface-card"
             />
             {fieldErrors.name ? (
               <p role="alert" className="text-label-sm text-sla-critical-text">
@@ -98,7 +98,7 @@ export function StaffProfile({ user: initialUser }) {
               value={title}
               onChange={(event) => setTitle(event.target.value)}
               placeholder="e.g. Senior Support Engineer"
-              className="h-9 rounded-lg border border-border-subtle bg-canvas-bg px-space-sm text-body-sm text-text-primary focus:border-primary focus:bg-surface-card focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+              className="h-9 rounded-lg border border-border-subtle bg-canvas-bg px-space-sm text-body-sm text-text-primary focus:border-primary focus:bg-surface-card"
             />
           </div>
 

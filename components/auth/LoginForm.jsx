@@ -52,7 +52,7 @@ export function LoginForm({ redirectTo = "/tickets" }) {
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           placeholder="you@supportdesk.io"
-          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary placeholder:text-text-tertiary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary placeholder:text-text-tertiary focus:border-primary"
         />
       </div>
 
@@ -68,7 +68,7 @@ export function LoginForm({ redirectTo = "/tickets" }) {
           value={password}
           onChange={(event) => setPassword(event.target.value)}
           placeholder="********"
-          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary placeholder:text-text-tertiary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary placeholder:text-text-tertiary focus:border-primary"
         />
       </div>
 

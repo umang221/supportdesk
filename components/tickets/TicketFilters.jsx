@@ -24,7 +24,7 @@ function FilterCheckbox({ label, checked, onChange }) {
         type="checkbox"
         checked={checked}
         onChange={onChange}
-        className="h-3.5 w-3.5 rounded border-border-strong accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-subtle"
+        className="h-3.5 w-3.5 rounded border-border-strong accent-primary"
       />
       {label}
     </label>
@@ -79,7 +79,7 @@ export function TicketFilters({ filters, onFilterChange, onReset, agents, active
         <select
           value={filters.assigneeId}
           onChange={(event) => onFilterChange({ assigneeId: event.target.value })}
-          className="h-8 w-full rounded-md border border-border-subtle bg-surface-card px-2 text-body-sm text-text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+          className="h-8 w-full rounded-md border border-border-subtle bg-surface-card px-2 text-body-sm text-text-primary focus:border-primary"
         >
           <option value="all">All agents</option>
           <option value="unassigned">Unassigned</option>

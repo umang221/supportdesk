@@ -85,7 +85,7 @@ export function ChangePasswordForm({ onSubmit }) {
             aria-invalid={Boolean(fieldErrors.currentPassword)}
             value={currentPassword}
             onChange={(event) => setCurrentPassword(event.target.value)}
-            className="h-9 rounded-lg border border-border-subtle bg-canvas-bg px-space-sm text-body-sm text-text-primary focus:border-primary focus:bg-surface-card focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+            className="h-9 rounded-lg border border-border-subtle bg-canvas-bg px-space-sm text-body-sm text-text-primary focus:border-primary focus:bg-surface-card"
           />
           {fieldErrors.currentPassword ? (
             <p role="alert" className="text-label-sm text-sla-critical-text">
@@ -106,7 +106,7 @@ export function ChangePasswordForm({ onSubmit }) {
             aria-invalid={Boolean(fieldErrors.newPassword)}
             value={newPassword}
             onChange={(event) => setNewPassword(event.target.value)}
-            className="h-9 rounded-lg border border-border-subtle bg-canvas-bg px-space-sm text-body-sm text-text-primary focus:border-primary focus:bg-surface-card focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+            className="h-9 rounded-lg border border-border-subtle bg-canvas-bg px-space-sm text-body-sm text-text-primary focus:border-primary focus:bg-surface-card"
           />
           {strength ? (
             <div className="flex items-center gap-2">
@@ -134,7 +134,7 @@ export function ChangePasswordForm({ onSubmit }) {
             aria-invalid={Boolean(fieldErrors.confirmPassword) || passwordsMismatch}
             value={confirmPassword}
             onChange={(event) => setConfirmPassword(event.target.value)}
-            className="h-9 rounded-lg border border-border-subtle bg-canvas-bg px-space-sm text-body-sm text-text-primary focus:border-primary focus:bg-surface-card focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+            className="h-9 rounded-lg border border-border-subtle bg-canvas-bg px-space-sm text-body-sm text-text-primary focus:border-primary focus:bg-surface-card"
           />
           {fieldErrors.confirmPassword ? (
             <p role="alert" className="text-label-sm text-sla-critical-text">

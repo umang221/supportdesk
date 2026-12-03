@@ -78,7 +78,7 @@ function TeamCard({ team, teamAgents, teamTickets, onUpdated, onDeleted }) {
             required
             value={name}
             onChange={(event) => setName(event.target.value)}
-            className="h-8 rounded-md border border-border-subtle bg-canvas-bg px-2 text-body-sm text-text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+            className="h-8 rounded-md border border-border-subtle bg-canvas-bg px-2 text-body-sm text-text-primary focus:border-primary"
           />
         </div>
         <div className="flex flex-col gap-1">
@@ -89,7 +89,7 @@ function TeamCard({ team, teamAgents, teamTickets, onUpdated, onDeleted }) {
             id={`team-description-${team.id}`}
             value={description}
             onChange={(event) => setDescription(event.target.value)}
-            className="h-8 rounded-md border border-border-subtle bg-canvas-bg px-2 text-body-sm text-text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+            className="h-8 rounded-md border border-border-subtle bg-canvas-bg px-2 text-body-sm text-text-primary focus:border-primary"
           />
         </div>
         {error ? <p className="text-label-sm text-sla-critical-text">{error}</p> : null}
@@ -189,7 +189,7 @@ function NewTeamForm({ onCreated }) {
           required
           value={name}
           onChange={(event) => setName(event.target.value)}
-          className="h-8 rounded-md border border-border-subtle bg-surface-card px-2 text-body-sm text-text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+          className="h-8 rounded-md border border-border-subtle bg-surface-card px-2 text-body-sm text-text-primary focus:border-primary"
         />
       </div>
       <div className="flex flex-2 min-w-50 flex-col gap-1">
@@ -198,7 +198,7 @@ function NewTeamForm({ onCreated }) {
           id="new-team-description"
           value={description}
           onChange={(event) => setDescription(event.target.value)}
-          className="h-8 rounded-md border border-border-subtle bg-surface-card px-2 text-body-sm text-text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+          className="h-8 rounded-md border border-border-subtle bg-surface-card px-2 text-body-sm text-text-primary focus:border-primary"
         />
       </div>
       <Button type="submit" size="compact" disabled={isSubmitting}>
@@ -258,7 +258,7 @@ export function AdminTeams({ teams: initialTeams, agents, tickets }) {
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           placeholder="Search teams..."
-          className="h-9 w-full rounded-lg border border-border-subtle bg-surface-card pl-9 pr-3 text-body-sm text-text-primary placeholder:text-text-tertiary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+          className="h-9 w-full rounded-lg border border-border-subtle bg-surface-card pl-9 pr-3 text-body-sm text-text-primary placeholder:text-text-tertiary focus:border-primary"
         />
       </label>
 

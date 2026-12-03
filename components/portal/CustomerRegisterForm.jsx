@@ -82,7 +82,7 @@ export function CustomerRegisterForm() {
           aria-describedby={fieldErrors.name ? "portal-register-name-error" : undefined}
           value={name}
           onChange={(event) => setName(event.target.value)}
-          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary focus:border-primary"
         />
         {fieldErrors.name ? (
           <p id="portal-register-name-error" role="alert" className="text-label-sm text-sla-critical-text">
@@ -103,7 +103,7 @@ export function CustomerRegisterForm() {
           aria-describedby={fieldErrors.email ? "portal-register-email-error" : undefined}
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary focus:border-primary"
         />
         {fieldErrors.email ? (
           <p id="portal-register-email-error" role="alert" className="text-label-sm text-sla-critical-text">
@@ -121,7 +121,7 @@ export function CustomerRegisterForm() {
           autoComplete="organization"
           value={company}
           onChange={(event) => setCompany(event.target.value)}
-          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary focus:border-primary"
         />
       </div>
 
@@ -138,7 +138,7 @@ export function CustomerRegisterForm() {
           aria-describedby={fieldErrors.password ? "portal-register-password-error" : undefined}
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary focus:border-primary"
         />
         {strength ? (
           <div className="flex items-center gap-2">
@@ -168,7 +168,7 @@ export function CustomerRegisterForm() {
           aria-describedby="portal-register-confirm-password-error"
           value={confirmPassword}
           onChange={(event) => setConfirmPassword(event.target.value)}
-          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary focus:border-primary"
         />
         {fieldErrors.confirmPassword ? (
           <p id="portal-register-confirm-password-error" role="alert" className="text-label-sm text-sla-critical-text">

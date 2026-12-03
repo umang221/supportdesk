@@ -50,7 +50,7 @@ function NewAgentForm({ teams, onCreated }) {
             required
             value={name}
             onChange={(event) => setName(event.target.value)}
-            className="h-8 rounded-md border border-border-subtle bg-surface-card px-2 text-body-sm text-text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+            className="h-8 rounded-md border border-border-subtle bg-surface-card px-2 text-body-sm text-text-primary focus:border-primary"
           />
         </div>
         <div className="flex flex-col gap-1">
@@ -61,7 +61,7 @@ function NewAgentForm({ teams, onCreated }) {
             required
             value={email}
             onChange={(event) => setEmail(event.target.value)}
-            className="h-8 rounded-md border border-border-subtle bg-surface-card px-2 text-body-sm text-text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+            className="h-8 rounded-md border border-border-subtle bg-surface-card px-2 text-body-sm text-text-primary focus:border-primary"
           />
         </div>
         <div className="flex flex-col gap-1">
@@ -173,7 +173,7 @@ export function AdminAgents({ agents: initialAgents, teams, tickets }) {
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search by name, email, or title..."
-            className="h-9 w-full rounded-lg border border-border-subtle bg-surface-card pl-9 pr-3 text-body-sm text-text-primary placeholder:text-text-tertiary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+            className="h-9 w-full rounded-lg border border-border-subtle bg-surface-card pl-9 pr-3 text-body-sm text-text-primary placeholder:text-text-tertiary focus:border-primary"
           />
         </label>
 

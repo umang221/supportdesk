@@ -52,7 +52,7 @@ export function PortalReplyComposer({ ticketId, onSubmit }) {
         value={body}
         onChange={(event) => setBody(event.target.value)}
         placeholder="Add a reply..."
-        className="w-full resize-none rounded-lg border border-border-subtle bg-canvas-bg p-space-sm text-body-sm text-text-primary placeholder:text-text-tertiary focus:border-primary focus:bg-surface-card focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+        className="w-full resize-none rounded-lg border border-border-subtle bg-canvas-bg p-space-sm text-body-sm text-text-primary placeholder:text-text-tertiary focus:border-primary focus:bg-surface-card"
       />
 
       <AttachmentFileList files={files} onRemove={removeFile} />

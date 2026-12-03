@@ -94,10 +94,10 @@ export function TicketComposer({ ticketId, onSubmit, draftReply }) {
             : "Write a reply to the customer..."
         }
         className={cn(
-          "w-full resize-none rounded-lg border p-space-sm text-body-sm text-text-primary placeholder:text-text-tertiary focus:outline-none focus:ring-2",
+          "w-full resize-none rounded-lg border p-space-sm text-body-sm text-text-primary placeholder:text-text-tertiary",
           isNote
-            ? "border-sla-approaching-border bg-sla-approaching-bg focus:ring-sla-approaching-border"
-            : "border-border-subtle bg-canvas-bg focus:border-primary focus:bg-surface-card focus:ring-accent-subtle"
+            ? "border-sla-approaching-border bg-sla-approaching-bg"
+            : "border-border-subtle bg-canvas-bg focus:border-primary focus:bg-surface-card"
         )}
       />
 

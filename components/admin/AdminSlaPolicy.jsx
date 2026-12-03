@@ -40,7 +40,7 @@ function PolicyRow({ policy, onSaved }) {
           min={1}
           value={firstResponseMinutes}
           onChange={(event) => setFirstResponseMinutes(event.target.value)}
-          className="h-8 w-24 rounded-md border border-border-subtle bg-surface-card px-2 text-body-sm text-text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+          className="h-8 w-24 rounded-md border border-border-subtle bg-surface-card px-2 text-body-sm text-text-primary focus:border-primary"
         />
       </TableCell>
       <TableCell>
@@ -49,7 +49,7 @@ function PolicyRow({ policy, onSaved }) {
           min={1}
           value={resolutionMinutes}
           onChange={(event) => setResolutionMinutes(event.target.value)}
-          className="h-8 w-24 rounded-md border border-border-subtle bg-surface-card px-2 text-body-sm text-text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+          className="h-8 w-24 rounded-md border border-border-subtle bg-surface-card px-2 text-body-sm text-text-primary focus:border-primary"
         />
       </TableCell>
       <TableCell>{policy.isCustom ? <Badge variant="neutral">Custom</Badge> : <Badge variant="muted">Default</Badge>}</TableCell>

@@ -40,7 +40,7 @@ export function CustomerLoginForm({ redirectTo = "/portal" }) {
           required
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary focus:border-primary"
         />
       </div>
 
@@ -60,7 +60,7 @@ export function CustomerLoginForm({ redirectTo = "/portal" }) {
           required
           value={password}
           onChange={(event) => setPassword(event.target.value)}
-          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary focus:border-primary focus:outline-none focus:ring-2 focus:ring-accent-subtle"
+          className="h-9 rounded-lg border border-border-subtle bg-surface-card px-space-sm text-body-sm text-text-primary focus:border-primary"
         />
       </div>
 
