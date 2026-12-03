@@ -14,22 +14,30 @@ export function TicketRow({ ticket, customer, assignee, selected, onSelect, now 
   const statusMeta = findMeta(STATUS_LIST, ticket.status);
   const priorityMeta = findMeta(PRIORITY_LIST, ticket.priority);
   const sla = formatSlaCountdown(ticket, now);
+  const customerLabel = customer
+    ? [customer.name, customer.company].filter(Boolean).join(" · ")
+    : "Unknown customer";
 
   return (
-    <TableRow
-      selected={selected}
-      onClick={onSelect}
-      aria-selected={selected}
-      className="cursor-pointer"
-    >
+    // Mouse: the whole row is clickable. Keyboard/screen reader: the native
+    // <button> in the subject cell is the single focusable control; its
+    // click bubbles to this handler, so Enter/Space run onSelect exactly once.
+    <TableRow selected={selected} onClick={onSelect} className="cursor-pointer">
       <TableCell className="whitespace-nowrap font-mono text-label-sm text-text-tertiary">
         {ticket.ticketNumber ?? ticket.id}
       </TableCell>
       <TableCell className="max-w-0">
-        <div className="truncate font-medium text-text-primary">{ticket.subject}</div>
-        <div className="truncate text-label-sm text-text-tertiary">
-          {customer ? `${customer.name} · ${customer.company}` : "Unknown customer"}
-        </div>
+        <button
+          type="button"
+          aria-current={selected ? "true" : undefined}
+          className="relative block w-full min-w-0 cursor-pointer text-left"
+        >
+          <span className="block truncate font-medium text-text-primary">{ticket.subject}</span>
+          <span className="block truncate text-label-sm text-text-tertiary">{customerLabel}</span>
+          <span className="sr-only">
+            . Status {statusMeta?.label ?? ticket.status}. Priority {priorityMeta?.label ?? ticket.priority}.
+          </span>
+        </button>
       </TableCell>
       <TableCell className="whitespace-nowrap">
         <Badge variant={priorityMeta?.badgeVariant}>{priorityMeta?.label ?? ticket.priority}</Badge>
