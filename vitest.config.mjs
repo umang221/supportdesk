@@ -1,8 +1,24 @@
 import { defineConfig } from "vitest/config";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
+
+// Windows only: paths are case-insensitive, so a terminal opened at
+// "d:\..." launches Vitest from a different path string than the canonical
+// "D:\..." that Vite resolves `import "vitest"` to. Node then loads two
+// copies of Vitest's runner module and describe() fails with "Cannot read
+// properties of undefined (reading 'config')". Pointing `vitest` at the copy
+// the CLI was launched from keeps a single instance. Skipped if that copy
+// can't be located (e.g. an unusual launcher), leaving default resolution.
+const launchedVitest = process.argv[1]
+  ? path.join(path.dirname(process.argv[1]), "dist/index.js")
+  : null;
+const vitestAlias =
+  launchedVitest && fs.existsSync(launchedVitest)
+    ? [{ find: /^vitest$/, replacement: launchedVitest }]
+    : [];
 
 // Mirrors jsconfig.json's "@/*" -> "./*" path alias so tests can import
 // server/lib modules exactly the way app code does, without a second set of
@@ -20,8 +36,6 @@ export default defineConfig({
     testTimeout: 20_000,
   },
   resolve: {
-    alias: {
-      "@": rootDir,
-    },
+    alias: [...vitestAlias, { find: "@", replacement: rootDir }],
   },
 });
