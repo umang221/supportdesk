@@ -2,7 +2,7 @@ import { PortalShell } from "@/components/portal/PortalShell";
 import { PortalDashboard } from "@/components/portal/PortalDashboard";
 import { listTickets } from "@/server/services/ticketService";
 import { normalizeTicket } from "@/lib/api/ticket-adapter";
-import { getCurrentCustomer } from "@/lib/portal/current-customer";
+import { requireCustomer } from "@/lib/portal/current-customer";
 
 // Reads live MongoDB ticket data on every request; without this Next would
 // statically prerender it at build time and freeze on that one DB snapshot.
@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Dashboard · Customer Portal" };
 
 export default async function PortalDashboardPage() {
-  const customer = await getCurrentCustomer();
+  const customer = await requireCustomer();
   const { tickets: rawTickets } = customer
     ? await listTickets({ customer: customer.id, limit: 100 })
     : { tickets: [] };

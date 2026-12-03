@@ -1,12 +1,12 @@
 import { AppShell } from "@/components/layout/AppShell";
 import { UserMenu } from "@/components/layout/UserMenu";
 import { StaffProfile } from "@/components/profile/StaffProfile";
-import { getCurrentUser } from "@/lib/auth/session";
+import { requireUser } from "@/lib/auth/session";
 
 export const metadata = { title: "Profile · SupportDesk" };
 
 export default async function ProfilePage() {
-  const user = await getCurrentUser();
+  const user = await requireUser();
 
   return (
     <AppShell user={user} sidebarFooter={<UserMenu user={user} />}>

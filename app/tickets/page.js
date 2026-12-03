@@ -1,14 +1,14 @@
 import { AppShell } from "@/components/layout/AppShell";
 import { UserMenu } from "@/components/layout/UserMenu";
 import { AgentWorkspace } from "@/components/tickets/AgentWorkspace";
-import { getCurrentUser } from "@/lib/auth/session";
+import { requireUser } from "@/lib/auth/session";
 
 export const metadata = {
   title: "Tickets · SupportDesk",
 };
 
 export default async function TicketsPage() {
-  const user = await getCurrentUser();
+  const user = await requireUser();
 
   // Computed once per request on the server and passed down as the initial
   // clock value for AgentWorkspace, so the first client render (hydration)
