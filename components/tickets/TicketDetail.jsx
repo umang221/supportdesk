@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/Button";
 import { TicketDetailHeader } from "./TicketDetailHeader";
 import { TicketCustomerPanel } from "./TicketCustomerPanel";
 import { TicketAssignmentPanel } from "./TicketAssignmentPanel";
@@ -12,6 +13,23 @@ function EmptyState() {
     <div className="flex h-full flex-col items-center justify-center gap-1 p-space-xl text-center">
       <p className="text-body-md font-medium text-text-primary">No ticket selected</p>
       <p className="text-body-sm text-text-tertiary">Choose a ticket from the queue to see its details.</p>
+    </div>
+  );
+}
+
+// Shown when a `?ticket=` deep link can't be resolved (missing, no access, or
+// a failed lookup). The back button matters on mobile, where this renders in
+// the full-screen overlay and would otherwise have no way out.
+function UnavailableState({ message, onClose }) {
+  return (
+    <div className="flex h-full flex-col items-center justify-center gap-3 p-space-xl text-center">
+      <p className="text-body-md font-medium text-text-primary">Ticket unavailable</p>
+      <p className="max-w-xs text-body-sm text-text-tertiary">{message}</p>
+      {onClose ? (
+        <Button variant="secondary" size="compact" onClick={onClose} className="xl:hidden">
+          Back to queue
+        </Button>
+      ) : null}
     </div>
   );
 }
@@ -45,8 +63,10 @@ export function TicketDetail({
   onClose,
   draftReply,
   onUseAsReply,
+  unavailableMessage,
 }) {
   if (isLoading) return <TicketDetailSkeleton />;
+  if (!ticket && unavailableMessage) return <UnavailableState message={unavailableMessage} onClose={onClose} />;
   if (!ticket) return <EmptyState />;
 
   return (

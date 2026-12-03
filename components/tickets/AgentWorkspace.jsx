@@ -2,7 +2,15 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { WorkspaceLayout } from "@/components/layout/WorkspaceLayout";
-import { fetchTickets, fetchUsers, updateTicketStatus, updateTicketPriority, assignTicket } from "@/lib/api/tickets";
+import {
+  fetchTicket,
+  fetchTickets,
+  fetchUsers,
+  updateTicketStatus,
+  updateTicketPriority,
+  assignTicket,
+} from "@/lib/api/tickets";
+import { readTicketIdFromSearch, withTicketParam } from "@/lib/utils/ticket-url";
 import { fetchTicketMessages, postTicketMessage } from "@/lib/api/messages";
 import { normalizeTicket, normalizeUser, normalizeMessage } from "@/lib/api/ticket-adapter";
 import { subscribeRealtime } from "@/lib/realtime/realtimeClient";
@@ -58,13 +66,17 @@ function matchesSearch(ticket, query) {
  * `now` clock used for every relative-time/SLA-countdown calculation in this
  * subtree, to avoid a hydration mismatch against the server-rendered shell.
  */
-export function AgentWorkspace({ initialNow }) {
+export function AgentWorkspace({ initialNow, initialTicketId = null }) {
   const [search, setSearch] = useState("");
   const [filters, setFilters] = useState(INITIAL_FILTERS);
   const [tickets, setTickets] = useState([]);
   const [assignableAgents, setAssignableAgents] = useState([]);
-  const [selectedTicketId, setSelectedTicketId] = useState(null);
-  const [mobileDetailOpen, setMobileDetailOpen] = useState(false);
+  // `?ticket=ID` deep link (see app/tickets/page.js) seeds the first render;
+  // after that the URL and this state are kept in sync by handleSelectTicket
+  // (clicks push a history entry) and the popstate listener (Back/Forward).
+  const [selectedTicketId, setSelectedTicketId] = useState(initialTicketId);
+  const [mobileDetailOpen, setMobileDetailOpen] = useState(Boolean(initialTicketId));
+  const [ticketLookupFailure, setTicketLookupFailure] = useState(null);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [now, setNow] = useState(initialNow);
   const [isListLoading, setIsListLoading] = useState(true);
@@ -73,7 +85,8 @@ export function AgentWorkspace({ initialNow }) {
   const [messages, setMessages] = useState([]);
   const [isMessagesLoading, setIsMessagesLoading] = useState(true);
   const [aiDraftReply, setAiDraftReply] = useState(null);
-  const selectedTicketIdRef = useRef(null);
+  const selectedTicketIdRef = useRef(initialTicketId);
+  const ticketsRef = useRef([]);
   const aiDraftTokenRef = useRef(0);
 
   const loadTickets = useCallback(() => {
@@ -135,6 +148,41 @@ export function AgentWorkspace({ initialNow }) {
   useEffect(() => {
     selectedTicketIdRef.current = selectedTicketId;
   }, [selectedTicketId]);
+
+  useEffect(() => {
+    ticketsRef.current = tickets;
+  }, [tickets]);
+
+  // Switching tickets resets everything that belonged to the previous one
+  // (loading flag, action error, pending AI draft). Used by clicks and by
+  // Back/Forward alike, and only ever called from event handlers.
+  const applySelection = useCallback((ticketId) => {
+    if (ticketId === selectedTicketIdRef.current) return;
+    setSelectedTicketId(ticketId);
+    setIsMessagesLoading(true);
+    setActionError(null);
+    setAiDraftReply(null);
+  }, []);
+
+  // Browser Back/Forward: re-read `?ticket=` and follow it. With no param the
+  // workspace mirrors a fresh load — the default (first) ticket on desktop,
+  // the plain queue on mobile. (The default-ticket fallback is temporary and
+  // goes away when the triage layout lands.)
+  useEffect(() => {
+    function handlePopState() {
+      const ticketId = readTicketIdFromSearch(window.location.search);
+      if (ticketId) {
+        applySelection(ticketId);
+        setMobileDetailOpen(true);
+      } else {
+        applySelection(ticketsRef.current[0]?.id ?? null);
+        setMobileDetailOpen(false);
+      }
+    }
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [applySelection]);
 
   useEffect(() => {
     // No ticket selected: nothing to fetch. `messages` is only ever read
@@ -214,13 +262,62 @@ export function AgentWorkspace({ initialNow }) {
   }, [tickets, filters, search]);
 
   const selectedTicket = selectedTicketId ? tickets.find((t) => t.id === selectedTicketId) ?? null : null;
+  const isSelectedTicketLoaded = selectedTicket !== null;
+
+  // Deep link to a ticket that isn't in the loaded queue page (older than the
+  // first TICKET_LIST_LIMIT, or a bad/inaccessible id): resolve it through
+  // the existing GET /api/tickets/[id]. A found ticket is appended — not
+  // prepended, since the API orders newest-first — so edits and SSE updates
+  // keep working on it like any other loaded ticket.
+  useEffect(() => {
+    if (!selectedTicketId || isListLoading || isSelectedTicketLoaded) return undefined;
+
+    let cancelled = false;
+    fetchTicket(selectedTicketId)
+      .then((data) => {
+        if (cancelled) return;
+        const ticket = normalizeTicket(data.ticket);
+        setTickets((prev) => (prev.some((t) => t.id === ticket.id) ? prev : [...prev, ticket]));
+      })
+      .catch((error) => {
+        if (cancelled) return;
+        const isMissing = error.status === 404 || error.status === 403;
+        setTicketLookupFailure({
+          id: selectedTicketId,
+          message: isMissing
+            ? "This ticket doesn't exist, or you don't have access to it."
+            : "We couldn't load this ticket. Check your connection and try again.",
+        });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedTicketId, isListLoading, isSelectedTicketLoaded]);
+
+  const lookupFailure =
+    !selectedTicket && ticketLookupFailure?.id === selectedTicketId ? ticketLookupFailure : null;
+  const isResolvingSelectedTicket = Boolean(selectedTicketId) && !selectedTicket && !lookupFailure;
 
   function handleSelectTicket(ticketId) {
-    setSelectedTicketId(ticketId);
-    setIsMessagesLoading(true);
-    setActionError(null);
-    setAiDraftReply(null);
+    applySelection(ticketId);
     setMobileDetailOpen(true);
+    // One history entry per distinct selection, so Back returns to the
+    // previous ticket / the queue. Skipped when the URL already says so.
+    if (readTicketIdFromSearch(window.location.search) !== ticketId) {
+      window.history.pushState({ supportdeskTicket: true }, "", withTicketParam(window.location, ticketId));
+    }
+  }
+
+  // Mobile/tablet "back to queue". If this page pushed the ticket's history
+  // entry, step back so the browser Back button and this one agree; for a
+  // cold deep link (nothing to step back to) just drop the param in place.
+  function handleCloseDetail() {
+    setMobileDetailOpen(false);
+    if (window.history.state?.supportdeskTicket) {
+      window.history.back();
+    } else if (readTicketIdFromSearch(window.location.search)) {
+      window.history.replaceState(window.history.state, "", withTicketParam(window.location, null));
+    }
   }
 
   function handleUseAiDraftAsReply(text) {
@@ -300,7 +397,7 @@ export function AgentWorkspace({ initialNow }) {
         draftReply: aiDraftReply,
         onUseAsReply: handleUseAiDraftAsReply,
       }
-    : { ticket: null };
+    : { ticket: null, unavailableMessage: lookupFailure?.message ?? null };
 
   const filtersPanel = (
     <TicketFilters
@@ -345,7 +442,7 @@ export function AgentWorkspace({ initialNow }) {
             now={now}
           />
         }
-        right={<TicketDetail {...detailProps} now={now} isLoading={isListLoading} />}
+        right={<TicketDetail {...detailProps} now={now} isLoading={isListLoading || isResolvingSelectedTicket} />}
       />
 
       {mobileDetailOpen ? (
@@ -353,8 +450,8 @@ export function AgentWorkspace({ initialNow }) {
           <TicketDetail
             {...detailProps}
             now={now}
-            isLoading={isListLoading}
-            onClose={() => setMobileDetailOpen(false)}
+            isLoading={isListLoading || isResolvingSelectedTicket}
+            onClose={handleCloseDetail}
           />
         </div>
       ) : null}
