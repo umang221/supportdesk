@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"] # every branch (branches only, not tags)
+  pull_request:
+  workflow_dispatch: # allows a manual "Run workflow" from the Actions tab
+
+# A push and a pull_request event often fire together for the same branch, and
+# a newer push makes an older run pointless. One run per branch at a time;
+# a newer run cancels the older one.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CI: true
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js 22 (with npm cache)
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      # The tests download a MongoDB binary the first time they run. Cache it,
+      # keyed on the version pinned in tests/globalSetup.js, so a version bump
+      # (and only a version bump) fetches a fresh one.
+      - name: Read the pinned MongoDB version
+        id: mongod
+        run: |
+          version=$(sed -n 's/.*MONGOD_VERSION = "\([^"]*\)".*/\1/p' tests/globalSetup.js)
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the MongoDB binary
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-binaries-${{ runner.os }}-${{ steps.mongod.outputs.version }}
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
