@@ -12,19 +12,19 @@ Live Application: https://supportdesk-seven.vercel.app
 
 ## Features
 
--Ticket creation and management
--Team-based ticket assignment
--SLA monitoring and deadline tracking
--Realtime updates using Server-Sent Events (SSE)
--Customer self-service portal
--Role-based access control
--Admin dashboard for users, teams, and SLA policies
--Audit logging for sensitive actions
--AI-powered ticket summaries, suggestions, and reply drafts using Gemini
--Email notifications and password reset flows
--Cloudinary-powered file uploads and avatar management
--Secure session-based authentication
--Rate limiting and account security controls
+- Ticket creation and management
+- Team-based ticket assignment
+- SLA monitoring and deadline tracking
+- Realtime updates using Server-Sent Events (SSE)
+- Customer self-service portal
+- Role-based access control
+- Admin dashboard for users, teams, and SLA policies
+- Audit logging for sensitive actions
+- AI-powered ticket summaries, suggestions, and reply drafts using Gemini
+- Email notifications and password reset flows
+- Cloudinary-powered file uploads and avatar management
+- Secure session-based authentication
+- Rate limiting and account security controls
 
 ## Screenshots
 
@@ -52,28 +52,28 @@ Live Application: https://supportdesk-seven.vercel.app
 
 ### Frontend
 
--React 19
--Next.js 16
--Tailwind CSS v4
+- React 19
+- Next.js 16
+- Tailwind CSS v4
 
 ### Backend
 
--Next.js Route Handlers
--Node.js Runtime
--MongoDB
--Mongoose
+- Next.js Route Handlers
+- Node.js Runtime
+- MongoDB
+- Mongoose
 
 ### Integrations
 
--Google Gemini API
--Cloudinary
--Nodemailer
--SMTP Email Service
+- Google Gemini API
+- Cloudinary
+- Nodemailer
+- SMTP Email Service
 
 ### Deployment
 
--Vercel
--MongoDB Atlas
+- Vercel
+- MongoDB Atlas
 
 ## Running Tests
 
