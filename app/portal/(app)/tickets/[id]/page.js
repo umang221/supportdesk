@@ -4,7 +4,7 @@ import { PortalTicketDetail } from "@/components/portal/PortalTicketDetail";
 import { getTicketById } from "@/server/services/ticketService";
 import { listMessagesForCustomerTicket } from "@/server/services/messageService";
 import { normalizeTicket, normalizeMessage } from "@/lib/api/ticket-adapter";
-import { getCurrentCustomer } from "@/lib/portal/current-customer";
+import { requireCustomer } from "@/lib/portal/current-customer";
 
 // Messages now come from a live DB read (see listMessagesForCustomerTicket),
 // same reasoning as app/portal/(app)/tickets/page.js's dynamic export.
@@ -14,7 +14,7 @@ export const metadata = { title: "Ticket · Customer Portal" };
 
 export default async function PortalTicketDetailPage({ params }) {
   const { id } = await params;
-  const customer = await getCurrentCustomer();
+  const customer = await requireCustomer();
   const rawTicket = await getTicketById(id);
   const ticket = normalizeTicket(rawTicket);
 

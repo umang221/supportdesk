@@ -1,13 +1,13 @@
 import { AppShell } from "@/components/layout/AppShell";
 import { UserMenu } from "@/components/layout/UserMenu";
 import { AdminSlaPolicy } from "@/components/admin/AdminSlaPolicy";
-import { getCurrentUser } from "@/lib/auth/session";
+import { requireRole } from "@/lib/auth/authorization";
 import { getEffectiveSlaPolicies } from "@/server/services/slaPolicyService";
 
 export const metadata = { title: "SLA Policy · Admin · SupportDesk" };
 
 export default async function AdminSlaPolicyPage() {
-  const user = await getCurrentUser();
+  const user = await requireRole(["admin"]);
   const policies = await getEffectiveSlaPolicies();
 
   // Forces AdminSlaPolicy to remount with this render's data on every real

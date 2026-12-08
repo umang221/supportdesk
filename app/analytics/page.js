@@ -1,13 +1,13 @@
 import { AppShell } from "@/components/layout/AppShell";
 import { UserMenu } from "@/components/layout/UserMenu";
 import { AnalyticsDashboard } from "@/components/analytics/AnalyticsDashboard";
-import { getCurrentUser } from "@/lib/auth/session";
+import { requireUser } from "@/lib/auth/session";
 import { getAnalyticsSummary } from "@/server/services/analyticsService";
 
 export const metadata = { title: "Analytics · SupportDesk" };
 
 export default async function AnalyticsPage() {
-  const user = await getCurrentUser();
+  const user = await requireUser();
   const summary = await getAnalyticsSummary();
 
   return (

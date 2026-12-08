@@ -1,7 +1,7 @@
 import { AppShell } from "@/components/layout/AppShell";
 import { UserMenu } from "@/components/layout/UserMenu";
 import { AdminOverview } from "@/components/admin/AdminOverview";
-import { getCurrentUser } from "@/lib/auth/session";
+import { requireRole } from "@/lib/auth/authorization";
 import { listTickets } from "@/server/services/ticketService";
 import { listTeams } from "@/server/services/teamService";
 import { listCustomers } from "@/server/services/customerService";
@@ -11,7 +11,7 @@ import { normalizeTicket } from "@/lib/api/ticket-adapter";
 export const metadata = { title: "Admin Overview · SupportDesk" };
 
 export default async function AdminOverviewPage() {
-  const user = await getCurrentUser();
+  const user = await requireRole(["admin"]);
   const [{ tickets }, teams, customers] = await Promise.all([
     listTickets({ limit: 100 }),
     listTeams(),

@@ -1,14 +1,14 @@
 import { AppShell } from "@/components/layout/AppShell";
 import { UserMenu } from "@/components/layout/UserMenu";
 import { AdminAudit } from "@/components/admin/AdminAudit";
-import { getCurrentUser } from "@/lib/auth/session";
+import { requireRole } from "@/lib/auth/authorization";
 import { listAuditLogs } from "@/server/services/auditService";
 import { normalizeAuditEntry } from "@/lib/api/admin-adapter";
 
 export const metadata = { title: "Audit Log · Admin · SupportDesk" };
 
 export default async function AdminAuditPage() {
-  const user = await getCurrentUser();
+  const user = await requireRole(["admin"]);
   const { entries, totalPages } = await listAuditLogs({ page: 1 });
 
   // Forces AdminAudit to remount with this render's data on every real
